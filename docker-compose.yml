@@ -1,0 +1,12 @@
+services:
+  local-dev-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: elearning-local-dev-proxy
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ReverseProxy__Clusters__remote-server__Destinations__destination1__Address=http://192.168.1.100:5000
+    restart: unless-stopped
